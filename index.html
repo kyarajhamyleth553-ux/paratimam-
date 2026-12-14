@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Para mamá</title>
-<meta name="claude:search" content="Una tarjeta digital para una mamá. Se abre como un sobre sellado con una flor y muestra una foto especial, una carta, una vela para pedir un deseo y un pequeño reproductor de música. Diseño cálido y elegante en tonos rosa antiguo y vino con detalles finos de flores.">
+<title>Para ti mamá</title>
+<meta name="claude:search" content="Una tarjeta digital para una mamá. Se abre como un sobre sellado con una flor y muestra un collage de fotos tipo polaroid, una carta, una vela para pedir un deseo y un pequeño reproductor de música. Diseño cálido y elegante en colores pastel (rosa, lila, morado y celeste) con detalles finos de flores.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Jost:wght@300;400&display=swap" rel="stylesheet">
@@ -12,41 +12,41 @@
 /*
 VOICE: tierna, agradecida y elegante; pocas palabras, mucho aire.
 IDEA: una carta de papelería fina sellada con una flor, en una noche color vino.
-COLOUR and TYPE: vino profundo, rosa antiguo y crema con un hilo dorado; Pinyon Script para su nombre, Cormorant para títulos, Jost ligero para texto.
+COLOUR and TYPE: pasteles rosa, lila, morado y celeste sobre un cielo suave; tinta morada; Pinyon Script para su nombre, Cormorant para títulos, Jost ligero para texto.
 */
-:root{color-scheme:light;--plum:#2b1216;--plum2:#44202a;--violet:#b0516a;--lilac:#e7bcc6;--mist:#fbf3f1;--paper:#fffcfa;--ink:#33191f;--soft:#7a5a60;--gold:#d9b98a}
+:root{color-scheme:light;--plum:#e9dff5;--plum2:#f3e8fb;--violet:#8e6cc4;--lilac:#c9b6ea;--mist:#f6f1fc;--paper:#fffdff;--ink:#3f2d5c;--soft:#7d6a9c;--gold:#9fd0ee;--rosa:#f4b6cc;--celeste:#bfe0f5}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--mist);color:var(--ink);font:300 17px/1.7 Jost,system-ui,sans-serif;overflow-x:clip}
 body.locked{overflow:hidden;height:100vh}
 .band{padding:clamp(56px,9vw,120px) max(6vw,20px)}
 .wrap{max-width:720px;margin:0 auto;text-align:center}
-.night{background:var(--plum);color:#f8ebe9}
+.night{background:linear-gradient(165deg,#f8c3da 0%,#dcc6f5 50%,#bde0f7 100%);color:var(--ink)}
 .script{font-family:"Pinyon Script",cursive;font-weight:400}
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
 h2{font:400 clamp(32px,5vw,46px)/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 10px;text-wrap:balance}
 .kicker{font:italic 400 19px/1.4 "Cormorant Garamond",serif;color:var(--soft);margin:0}
-.night .kicker{color:var(--lilac)}
+.night .kicker{color:var(--soft)}
 .rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto;color:var(--gold);max-width:260px}
 .rule::before,.rule::after{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
 .rule svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
 
 /* Sobre de entrada */
-#intro{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 40%,var(--plum2),var(--plum) 70%);display:grid;place-items:center;padding:24px;transition:opacity 1.2s ease,visibility 1.2s}
+#intro{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 35%,#efe2fc,#d6c2f3 60%,#c3adee);display:grid;place-items:center;padding:24px;transition:opacity 1.2s ease,visibility 1.2s}
 #intro.gone{opacity:0;visibility:hidden}
-.intro-in{text-align:center;color:#f8ebe9}
-.intro-in .to{font-size:clamp(46px,11vw,72px);line-height:1;margin:0 0 6px;color:#fbeef0}
-.intro-in .sub{font:italic 400 18px "Cormorant Garamond",serif;color:var(--lilac);margin:0 0 34px}
+.intro-in{text-align:center;color:var(--ink)}
+.intro-in .to{font-size:clamp(46px,11vw,72px);line-height:1;margin:0 0 6px;color:#7a58b3}
+.intro-in .sub{font:italic 400 18px "Cormorant Garamond",serif;color:var(--soft);margin:0 0 34px}
 .env{position:relative;width:min(320px,80vw);aspect-ratio:3/2;margin:0 auto;cursor:pointer;border:0;padding:0;background:none;perspective:900px;display:block}
 .env:focus-visible{outline:2px solid var(--lilac);outline-offset:10px;border-radius:6px}
-.env .back{position:absolute;inset:0;z-index:1;background:linear-gradient(#d49aa8,#e2b3be);border-radius:6px;box-shadow:0 30px 60px -20px #0009}
-.env .card{position:absolute;left:7%;right:7%;top:8%;bottom:8%;z-index:2;box-shadow:0 -6px 18px -10px #6a2a3a55;background:var(--paper);border-radius:3px;display:grid;place-items:center;font-size:clamp(26px,7vw,34px);color:var(--violet)}
-.env .front{position:absolute;inset:0;z-index:3;border-radius:6px;background:linear-gradient(160deg,#f0d5d9,#e6bfc7);box-shadow:inset 0 1px 0 #fbf0f1}
-.env .front svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#cf97a5;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.env .back{position:absolute;inset:0;z-index:1;background:linear-gradient(#f2b0c8,#f7c6d7);border-radius:6px;box-shadow:0 30px 60px -20px #6b4c9a66}
+.env .card{position:absolute;left:7%;right:7%;top:8%;bottom:8%;z-index:2;box-shadow:0 -6px 18px -10px #6b4c9a55;background:var(--paper);border-radius:3px;display:grid;place-items:center;font-size:clamp(24px,6.5vw,32px);line-height:1.15;text-align:center;color:var(--violet)}
+.env .front{position:absolute;inset:0;z-index:3;border-radius:6px;background:linear-gradient(160deg,#fbe0ea,#f5cddc);box-shadow:inset 0 1px 0 #fff5f9}
+.env .front svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#e3a5bd;stroke-width:1.2;vector-effect:non-scaling-stroke}
 .env .front svg path{vector-effect:non-scaling-stroke}
-.env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(#ebc6cd,#e0b0bb);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease,z-index 0s .4s;z-index:4}
-.env .seal{position:absolute;left:50%;top:62%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c86a80,#8c2f45 70%);box-shadow:0 3px 8px #0006,inset 0 0 0 3px #ffffff22;display:grid;place-items:center;z-index:5;transition:opacity .4s}
-.env .seal svg{width:30px;fill:#f7e1e5}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(#f9d5e3,#f1bcd0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease,z-index 0s .4s;z-index:4}
+.env .seal{position:absolute;left:50%;top:62%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bda0ea,#7a58b3 70%);box-shadow:0 3px 8px #6b4c9a88,inset 0 0 0 3px #ffffff22;display:grid;place-items:center;z-index:5;transition:opacity .4s}
+.env .seal svg{width:30px;fill:#f6efff}
 .env.open .flap{transform:rotateX(180deg);z-index:1;filter:brightness(.92)}
 .env.open .seal{opacity:0}
 .env.open .card{animation:pull 1.6s .55s cubic-bezier(.3,.7,.2,1) forwards}
@@ -59,29 +59,31 @@ h2{font:400 clamp(32px,5vw,46px)/1.1 "Cormorant Garamond",Georgia,serif;margin:0
 @keyframes peek{to{transform:translate(-50%,0)}}
 @keyframes bob{50%{transform:translateY(5px) rotate(-1.5deg)}}
 #intro{padding-bottom:clamp(130px,26vw,170px);overflow:hidden}
-.hint{margin-top:30px;font-size:14px;letter-spacing:.04em;color:#d9a9b3;animation:breathe 2.4s ease-in-out infinite}
+.hint{margin-top:30px;font-size:14px;letter-spacing:.04em;color:var(--soft);animation:breathe 2.4s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.45}}
 
 /* Portada */
 .hero{min-height:92vh;display:grid;place-items:center;position:relative;overflow:hidden}
-.hero .name{font-size:clamp(64px,16vw,128px);line-height:1;margin:6px 0 0;color:#fdf1f2;font-weight:400}
-.hero .feliz{font:400 clamp(20px,3vw,26px)/1.2 "Cormorant Garamond",serif;letter-spacing:.02em;color:var(--lilac);margin:0}
-.eighteen{font:400 clamp(120px,30vw,220px)/.9 "Cormorant Garamond",serif;color:transparent;-webkit-text-stroke:1px var(--gold);margin:18px 0 4px;letter-spacing:-.02em}
-.date{font-size:15px;color:#d9a9b3;letter-spacing:.12em}
+.hero .name{font-size:clamp(64px,min(16vw,14vh),128px);line-height:1;margin:6px 0 0;color:#7a58b3;font-weight:400}
+.hero .feliz{font:400 clamp(20px,3vw,26px)/1.2 "Cormorant Garamond",serif;letter-spacing:.02em;color:var(--soft);margin:0}
+.eighteen{font:400 clamp(120px,30vw,220px)/.9 "Cormorant Garamond",serif;color:transparent;-webkit-text-stroke:1.5px #f2a9c4;margin:18px 0 4px;letter-spacing:-.02em}
+.bigheart{display:block;width:clamp(110px,min(30vw,24vh),190px);height:auto;margin:22px auto 14px;overflow:visible;filter:drop-shadow(0 10px 24px #b06cc488) drop-shadow(0 0 18px #ffffffaa);animation:beat 1.8s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(.98)}45%{transform:scale(1.05)}}
+.date{font-size:15px;color:var(--soft);letter-spacing:.12em}
 .stars{position:absolute;inset:0;pointer-events:none}
-.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff0e6;opacity:.0;animation:tw 4s ease-in-out infinite}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;opacity:.0;animation:tw 4s ease-in-out infinite}
 @keyframes tw{50%{opacity:.8}}
-.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--lilac);font-size:13px;letter-spacing:.06em}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--soft);font-size:13px;letter-spacing:.06em}
 .scroll-cue::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--lilac),transparent)}
 
 /* Foto */
-.frame{position:relative;margin:34px auto 0;max-width:440px;background:var(--paper);padding:16px 16px 64px;box-shadow:0 30px 60px -30px #6a2a3a66,0 0 0 1px #f0dfe1;transform:rotate(-1.2deg)}
-.frame .ph{aspect-ratio:3/4;background:linear-gradient(160deg,#f4e2e4,#eac9cf);display:grid;place-items:center;overflow:hidden}
-.frame img{width:100%;height:100%;object-fit:cover;display:block}
-.frame .empty{color:var(--soft);font:italic 18px "Cormorant Garamond",serif;padding:20px}
-.frame figcaption{position:absolute;left:0;right:0;bottom:16px;font-size:30px;color:var(--violet);line-height:1}
-.frame .tape{position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:#e7bcc6aa;transform:rotate(2deg)}
-.cat-peek{position:absolute;right:-6px;bottom:52px;width:58px;transform:rotate(1.2deg)}
+.collage{display:flex;gap:clamp(14px,3vw,28px);max-width:760px;margin:34px auto 0;align-items:flex-start}
+.collage .col{flex:1;display:flex;flex-direction:column;gap:clamp(18px,3.5vw,34px)}
+.collage .col:last-child{margin-top:clamp(20px,5vw,48px)}
+.pola{position:relative;margin:0;background:#fff;padding:clamp(7px,1.4vw,12px) clamp(7px,1.4vw,12px) clamp(34px,6vw,50px);box-shadow:0 24px 44px -20px #3a1f7a99,0 0 0 1px #ffffff;transform:rotate(var(--r))}
+.pola img{display:block;width:100%;height:auto;background:linear-gradient(160deg,#f9d3e3,#dccbf5)}
+.pola figcaption{position:absolute;left:0;right:0;bottom:clamp(6px,1.4vw,12px);font-size:clamp(17px,3.2vw,25px);color:var(--violet);line-height:1}
+.pola .tape{position:absolute;top:-10px;left:50%;width:clamp(56px,12vw,90px);height:22px;margin-left:clamp(-45px,-6vw,-28px);transform:rotate(calc(var(--r) * -1.5));z-index:1}
 .photo-note{max-width:520px;margin:40px auto 0;font:italic 400 clamp(20px,2.6vw,23px)/1.55 "Cormorant Garamond",serif;color:var(--ink)}
 
 .tw{display:grid}.tw>span{grid-area:1/1}.ghost{visibility:hidden}
@@ -89,26 +91,23 @@ h2{font:400 clamp(32px,5vw,46px)/1.1 "Cormorant Garamond",Georgia,serif;margin:0
 @keyframes blink{50%{opacity:0}}
 #recuerdo .rv{opacity:0;transform:translateY(12px);transition:opacity 1s,transform 1s}
 #recuerdo .rv.in{opacity:1;transform:none}
-#frame{opacity:0;transform:translateY(60px) rotate(-7deg) scale(.92);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.9,.25,1.15)}
-#frame.in{opacity:1;transform:rotate(-1.2deg)}
-#frame figcaption{opacity:0;transition:opacity .5s .35s}
-#frame.in figcaption{opacity:1}
-#frame .ph img{transform:scale(1.12);transition:transform 1s ease .05s}
-#frame.in .ph img{transform:scale(1)}
+#frame .pola{opacity:0;transform:translateY(50px) rotate(calc(var(--r) * 3)) scale(.92);transition:opacity .5s ease var(--d),transform .8s cubic-bezier(.2,.9,.25,1.15) var(--d)}
+#frame.in .pola{opacity:1;transform:rotate(var(--r))}
+.pola:hover{z-index:2}
 /* Ventanas del recorrido */
-body.tour{overflow:hidden;height:100vh;background:var(--plum)}
-.tour .win{position:fixed;top:14px;bottom:92px;left:max(14px,calc(50% - 400px));right:max(14px,calc(50% - 400px));z-index:5;border-radius:22px;overflow-y:auto;overscroll-behavior:contain;padding-bottom:96px;box-shadow:0 30px 70px -25px #000c,0 0 0 1px #ffffff14;opacity:0;transform:translateX(115%) scale(.96);transition:transform .75s cubic-bezier(.65,0,.25,1),opacity .6s ease;scrollbar-width:none}
+body.tour{overflow:hidden;height:100vh;background:#e4d7f7}
+.tour .win{position:fixed;top:14px;bottom:92px;left:max(14px,calc(50% - 400px));right:max(14px,calc(50% - 400px));z-index:5;border-radius:22px;overflow-y:auto;overscroll-behavior:contain;padding-bottom:96px;box-shadow:0 30px 70px -25px #6b4c9a88,0 0 0 1px #ffffffaa;opacity:0;transform:translateX(115%) scale(.96);transition:transform .75s cubic-bezier(.65,0,.25,1),opacity .6s ease;scrollbar-width:none}
 .tour .win::-webkit-scrollbar{display:none}
 .tour .win.past{transform:translateX(-115%) scale(.96)}
 .tour .win.cur{opacity:1;transform:none}
-.tour .hero{min-height:100%}
+.tour .hero{min-height:100%;padding-top:36px;padding-bottom:120px}
 .tour .scroll-cue{display:none}
 .tour .win:not(.night){background:var(--mist)}
-.tour .win.night{background:radial-gradient(ellipse at 50% 30%,#552431,var(--plum2) 75%)}
-.tour #carta{background:#f7e8e6!important}
+.tour .win.night{background:linear-gradient(165deg,#f8c3da 0%,#dcc6f5 50%,#bde0f7 100%)}
+.tour #carta{background:#f9cfe1!important}
 .band{transition:opacity .5s}
 body.merge .band{opacity:0!important}
-.tnav{position:fixed;z-index:8;left:50%;bottom:106px;transform:translate(-50%,16px);display:none;align-items:center;gap:14px;padding:6px;border-radius:40px;background:#fffcfaee;box-shadow:0 10px 30px -12px #33191f99,0 0 0 1px #f0dfe1;opacity:0;transition:opacity .6s,transform .6s}
+.tnav{position:fixed;z-index:8;left:50%;bottom:106px;transform:translate(-50%,16px);display:none;align-items:center;gap:14px;padding:6px;border-radius:40px;background:#fffcfaee;box-shadow:0 10px 30px -12px #3f2d5c99,0 0 0 1px #ece3f7;opacity:0;transition:opacity .6s,transform .6s}
 .tour .tnav{display:flex}
 .tnav.show{opacity:1;transform:translate(-50%,0)}
 .tbtn{height:44px;min-width:44px;border-radius:22px;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--violet);font:500 17px "Cormorant Garamond",serif;padding:0 12px;transition:opacity .3s,background .3s}
@@ -119,7 +118,7 @@ body.merge .band{opacity:0!important}
 .tdots{display:flex;gap:6px}.tdots i{width:6px;height:6px;border-radius:50%;background:var(--lilac);transition:all .3s}
 .tdots i.on{width:18px;border-radius:3px;background:var(--violet)}
 /* Carta */
-.letter{background:var(--paper);max-width:620px;margin:34px auto 0;--lp:clamp(22px,6vw,60px);padding:34px var(--lp);text-align:left;box-shadow:0 30px 70px -40px #6a2a3a80,0 0 0 1px #f2e4e4;position:relative;line-height:34px;font-size:17px}
+.letter{background:var(--paper);max-width:620px;margin:34px auto 0;--lp:clamp(22px,6vw,60px);padding:34px var(--lp);text-align:left;box-shadow:0 30px 70px -40px #6b4c9a80,0 0 0 1px #efe6f7;position:relative;line-height:34px;font-size:17px}
 .letter .greet{font-size:clamp(34px,6vw,42px);color:var(--violet);line-height:68px;height:68px;margin:0 calc(-1 * var(--lp));padding:0 var(--lp);background:var(--paper);white-space:nowrap}
 .letter p{margin:0 0 34px}
 .letter .ch{opacity:0;transition:opacity .3s ease}
@@ -128,6 +127,12 @@ body.merge .band{opacity:0!important}
 .letter .sign > .script{display:block;font-size:clamp(30px,5vw,38px);color:var(--violet);line-height:68px;height:68px;background:var(--paper);margin:0 calc(-1 * var(--lp));padding:0 var(--lp)}
 .letter .paw{position:absolute;right:22px;top:22px;width:24px;fill:var(--lilac);stroke:var(--violet);stroke-width:.8;opacity:.8}
 
+/* Colores por sección */
+#recuerdo,.tour #recuerdo{background:linear-gradient(170deg,#b89ae9,#9272d4)}
+#recuerdo h2,#recuerdo .photo-note{color:#fff}
+#recuerdo .typed.on::after{background:#fff}
+#deseo,.tour #deseo{background:#cbe7f9}
+.player{background:#f3ebfcdd!important}
 /* Deseo */
 .candle-box{display:grid;place-items:center;margin:30px auto 10px}
 .candle{border:0;background:none;cursor:pointer;padding:10px 30px;border-radius:12px}
@@ -139,32 +144,32 @@ body.merge .band{opacity:0!important}
 .smoke{opacity:0}
 .out .smoke{animation:smoke 2.2s ease-out forwards}
 @keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
-.wish{min-height:60px;font:italic 400 22px/1.4 "Cormorant Garamond",serif;color:var(--lilac);margin:6px 0 0;transition:opacity .8s}
-.sit-cat{width:64px;margin:46px auto 0;display:block;fill:none;stroke:var(--lilac);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.foot{font-size:14px;color:#c79aa4;margin-top:14px;margin-bottom:70px}
+.wish{min-height:60px;font:italic 400 22px/1.4 "Cormorant Garamond",serif;color:#7a58b3;margin:6px 0 0;transition:opacity .8s}
+.sit-cat{width:64px;margin:46px auto 0;display:block;fill:none;stroke:#b79ad6;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.foot{font-size:14px;color:var(--soft);margin-top:14px;margin-bottom:70px}
 
 /* Reproductor */
-.player{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;align-items:center;gap:12px;width:290px;padding:8px 18px 8px 8px;border-radius:40px;background:#2b1216dd;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f8ebe9;box-shadow:0 10px 30px -10px #0008,0 0 0 1px #ffffff14;max-width:calc(100vw - 32px);opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.player{position:fixed;right:16px;bottom:16px;z-index:10;display:flex;align-items:center;gap:12px;width:290px;padding:8px 18px 8px 8px;border-radius:40px;background:#ffffffcc;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 10px 30px -10px #6b4c9a66,0 0 0 1px #e6dcf6;max-width:calc(100vw - 32px);opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
 .player.show{opacity:1;transform:none}
 .disc{width:44px;height:44px;flex:none;border-radius:50%;border:0;cursor:pointer;background:none;display:grid;place-items:center;position:relative}
-.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#d9b98a 0 4px,#33191f 5px 9px,#552431 10px,#1e0b0e 22px),conic-gradient(from 0deg,#ffffff00,#ffffff22 10%,#ffffff00 20%,#ffffff00 50%,#ffffff22 60%,#ffffff00 70%);background-blend-mode:screen}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#d9b98a 0 4px,#3f2d5c 5px 9px,#5a4585 10px,#2a1f40 22px),conic-gradient(from 0deg,#ffffff00,#ffffff22 10%,#ffffff00 20%,#ffffff00 50%,#ffffff22 60%,#ffffff00 70%);background-blend-mode:screen}
 .disc:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
 .disc.spin::before{animation:spin 4s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .disc svg{position:absolute;width:16px;height:16px;fill:#fff;opacity:.92}
 .ptxt{flex:1;text-align:center;line-height:1.1;overflow:hidden;padding:0 4px}
-.ptxt b{display:block;font:400 25px/1.15 "Pinyon Script",cursive;color:#fdf1f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 12px #e08ea366}
-.ptxt small{display:inline-flex;align-items:center;gap:7px;margin-top:2px;font:italic 400 13px "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--lilac);white-space:nowrap}
+.ptxt b{display:block;font:400 25px/1.15 "Pinyon Script",cursive;color:#7a58b3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptxt small{display:inline-flex;align-items:center;gap:7px;margin-top:2px;font:italic 400 13px "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--soft);white-space:nowrap}
 .ptxt small::before,.ptxt small::after{content:"";width:14px;height:1px;background:var(--gold);opacity:.7}
 .bars{display:flex;gap:2px;align-items:flex-end;height:14px;flex:none}
-.bars i{width:2px;background:var(--lilac);height:4px;border-radius:1px}
+.bars i{width:2px;background:#f2a9c4;height:4px;border-radius:1px}
 .playing .bars i{animation:eq .9s ease-in-out infinite}
 .bars i:nth-child(2){animation-delay:.2s}.bars i:nth-child(3){animation-delay:.4s}.bars i:nth-child(4){animation-delay:.1s}
 @keyframes eq{50%{height:14px}}
 
 .reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
 .reveal.in{opacity:1;transform:none}
-@media(max-width:600px){body{font-size:16px}.player{left:16px;right:16px;width:auto}.cat-peek{width:46px}}
+@media(max-width:600px){body{font-size:16px}.player{left:16px;right:16px;width:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}.reveal{opacity:1;transform:none}.peek{transform:translate(-50%,0)}}
 </style>
 </head>
@@ -177,11 +182,11 @@ body.merge .band{opacity:0!important}
 
 <div id="intro">
   <div class="intro-in">
-    <p class="to script">Para mamá</p>
+    <p class="to script">Para ti mamá</p>
     <p class="sub">hay una carta esperándote</p>
     <button class="env" id="env" aria-label="Abrir la carta">
       <span class="back"></span>
-      <span class="card script">Feliz cumpleaños</span>
+      <span class="card script">Feliz cumpleaños<br>Mamá</span>
       <span class="front"><svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L150 112 L300 200" /></svg></span>
       <span class="flap"></span>
       <span class="seal"><svg viewBox="0 0 40 36"><use href="#cathead"/></svg></span>
@@ -195,40 +200,41 @@ body.merge .band{opacity:0!important}
   <div class="wrap">
     <p class="feliz">Feliz cumpleaños</p>
     <h1 class="name script">Mamá</h1>
-    <div class="eighteen" aria-label="Te quiero">♡</div>
-    <div class="date">FECHA POR DEFINIR</div>
+    <svg class="bigheart" viewBox="0 0 120 108" role="img" aria-label="Corazón">
+      <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7a8c8"/><stop offset=".55" stop-color="#c9a2ee"/><stop offset="1" stop-color="#8e6cc4"/></linearGradient></defs>
+      <path d="M60 104 C20 76 4 56 4 32 C4 15 17 4 32 4 C44 4 54 11 60 22 C66 11 76 4 88 4 C103 4 116 15 116 32 C116 56 100 76 60 104Z" fill="url(#hg)" stroke="#fff" stroke-width="2.5"/>
+      <path d="M24 26 Q28 14 40 14" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/>
+    </svg>
+    <div class="date">14 · DICIEMBRE · 2026</div>
   </div>
   <div class="scroll-cue">desliza</div>
 </header>
 
 <section class="band win" id="recuerdo">
   <div class="wrap">
-    <h2 class="tw"><span class="ghost">Un recuerdo que guardo con cariño</span><span class="typed" id="typed"></span></h2>
-    <figure class="frame" id="frame">
-      <span class="tape"></span>
-      <div class="ph" id="ph">
-        <img src="foto-mama.jpg" alt="Mi mamá y yo" id="foto">
-      </div>
-      <figcaption class="script">fecha del recuerdo</figcaption>
-      <svg class="cat-peek" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 62 V30 M32 46 Q20 44 16 34 Q28 34 32 46 M32 40 Q44 38 48 28 Q36 28 32 40" stroke="#8c2f45" stroke-width="1.6" fill="#e7bcc6"/><g transform="translate(32 20)" fill="#e7bcc6" stroke="#b0516a" stroke-width="1"><ellipse rx="5" ry="9" cy="-7"/><ellipse rx="5" ry="9" cy="-7" transform="rotate(72)"/><ellipse rx="5" ry="9" cy="-7" transform="rotate(144)"/><ellipse rx="5" ry="9" cy="-7" transform="rotate(216)"/><ellipse rx="5" ry="9" cy="-7" transform="rotate(288)"/><circle r="3.5" fill="#d9b98a" stroke="none"/></g></svg>
-    </figure>
-    <p class="photo-note rv" id="pnote">Aquí irá una frase corta sobre este recuerdo.</p>
+    <h2 class="tw"><span class="ghost">Nuestros recuerdos juntas</span><span class="typed" id="typed"></span></h2>
+    <div class="collage" id="frame">
+      <div class="col"><figure class="pola" style="--r:-3deg;--d:0.00s"><span class="tape" style="background:#f4b6cccc"></span><img src="foto4.jpg" alt="Mamá y yo, un día de sol" loading="lazy"><figcaption class="script">un día de sol</figcaption></figure><figure class="pola" style="--r:2deg;--d:0.18s"><span class="tape" style="background:#bfe0f5cc"></span><img src="foto1.jpg" alt="Mamá y yo, siempre juntas" loading="lazy"><figcaption class="script">siempre juntas</figcaption></figure></div>
+      <div class="col"><figure class="pola" style="--r:2.5deg;--d:0.36s"><span class="tape" style="background:#c9b6eacc"></span><img src="foto3.jpg" alt="Mamá y yo, mi lugar favorito" loading="lazy"><figcaption class="script">mi lugar favorito</figcaption></figure><figure class="pola" style="--r:-2deg;--d:0.54s"><span class="tape" style="background:#f4b6cccc"></span><img src="foto2.jpg" alt="Mamá y yo, nuestras risas" loading="lazy"><figcaption class="script">nuestras risas</figcaption></figure></div>
+    </div>
+    <p class="photo-note rv" id="pnote">Cada foto contigo es uno de mis tesoros favoritos.</p>
   </div>
 </section>
 
-<section class="band win" id="carta" style="background:#f7e8e6">
+<section class="band win" id="carta" style="background:#f9cfe1">
   <div class="wrap reveal">
     <p class="kicker">escrita para ti</p>
     <h2>Una carta</h2>
     <div class="rule"><svg viewBox="0 0 32 32"><use href="#paw"/></svg></div>
     <article class="letter">
       <svg class="paw" viewBox="0 0 32 32" aria-hidden="true"><use href="#paw"/></svg>
-      <p class="greet script">Querida mamá:</p>
-      <p>Esta carta es un borrador: aquí irá lo que quieras decirle, y con gusto te ayudo a darle forma.</p>
-      <p>Gracias por cada desayuno, por cada consejo y por todas las veces que estuviste ahí aunque estuvieras cansada. Muchas de las cosas buenas que tengo las aprendí de ti.</p>
-      <p>No siempre te lo digo, pero te admiro mucho y me siento muy afortunada de ser tu hija.</p>
-      <p>Te quiero muchísimo.</p>
-      <div class="sign">Con todo mi cariño, tu hija<span class="script">Nombre</span></div>
+      <p class="greet script">Mamita hermosa:</p>
+      <p>¡Feliz cumpleaños! Hoy es un día muy especial porque celebramos la vida de una de las personas más importantes de mi vida: tú. Quiero agradecerte por todo lo que haces por mí, por tu amor, tus consejos, tu paciencia y por cada cosa que has hecho para verme bien.</p>
+      <p>También quiero pedirte perdón por todos los errores que he cometido, por las veces que quizás te hice sentir mal y por las cosas que no supe hacer bien. Sé que no soy perfecta, pero quiero que sepas que, a pesar de todo, te quiero muchísimo y siempre vas a ser una persona muy importante para mí.</p>
+      <p>Extraño mucho estar juntas, compartir momentos contigo, conversar, reírnos y disfrutar de esos pequeños momentos que quizás antes no valoraba lo suficiente. Ojalá la vida nos permita volver a compartir muchos momentos bonitos y recuperar ese tiempo que tanto extraño.</p>
+      <p>Le pido a Dios que te regale muchísimos años más de vida, con salud, felicidad y muchas bendiciones. Que nunca te falten motivos para sonreír y que todos tus deseos se hagan realidad.</p>
+      <p>Gracias por ser mi mamá. Te amo muchísimo, mamita. Nunca dudes del amor que siento por ti, porque a pesar de cualquier dificultad, siempre te llevaré en mi corazón. Espero que tengas un cumpleaños muy bonito. ¡Te mereces todo lo bueno de este mundo!</p>
+      <div class="sign">Con todo mi amor, tu hija<span class="script">Kyara</span></div>
     </article>
   </div>
 </section>
@@ -242,12 +248,12 @@ body.merge .band{opacity:0!important}
         <svg viewBox="0 0 90 180" aria-hidden="true">
           <defs><radialGradient id="g"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient></defs>
           <circle class="glow" cx="45" cy="40" r="40" fill="url(#g)"/>
-          <path class="smoke" d="M45 50 Q40 40 46 30 Q52 20 44 8" stroke="#e7bcc6" stroke-width="1.5" fill="none"/>
+          <path class="smoke" d="M45 50 Q40 40 46 30 Q52 20 44 8" stroke="#c9b6ea" stroke-width="1.5" fill="none"/>
           <path class="flame" d="M45 20 Q55 36 52 46 Q49 54 45 54 Q41 54 38 46 Q35 36 45 20Z" fill="#ffd98a"/>
-          <line x1="45" y1="54" x2="45" y2="62" stroke="#33191f" stroke-width="2"/>
-          <rect x="33" y="62" width="24" height="104" rx="3" fill="#f6e4e6"/>
-          <path d="M33 80 L57 72 M33 100 L57 92 M33 120 L57 112 M33 140 L57 132" stroke="#e7bcc6" stroke-width="5"/>
-          <ellipse cx="45" cy="168" rx="34" ry="6" fill="#d9b98a" opacity=".7"/>
+          <line x1="45" y1="54" x2="45" y2="62" stroke="#3f2d5c" stroke-width="2"/>
+          <rect x="33" y="62" width="24" height="104" rx="3" fill="#f3ecfb"/>
+          <path d="M33 80 L57 72 M33 100 L57 92 M33 120 L57 112 M33 140 L57 132" stroke="#f4b6cc" stroke-width="5"/>
+          <ellipse cx="45" cy="168" rx="34" ry="6" fill="#c9b6ea" opacity=".7"/>
         </svg>
       </button>
     </div>
@@ -266,14 +272,14 @@ body.merge .band{opacity:0!important}
   <button class="disc" id="disc" aria-label="Reproducir canción">
     <svg id="ico" viewBox="0 0 16 16"><path d="M4 2 L14 8 L4 14Z"/></svg>
   </button>
-  <div class="ptxt"><b id="ptitle">Nuestra canción</b><small id="psub">por elegir</small></div>
+  <div class="ptxt"><b id="ptitle">Those Eyes</b><small id="psub">New West</small></div>
   <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </div>
 <audio id="audio" src="cancion-mama.mp3" loop preload="auto"></audio>
 
 <script>
 {
-  const SONG = {title:"Nuestra canción", artist:"por elegir"};
+  const SONG = {title:"Those Eyes", artist:"New West"};
   const $ = id => document.getElementById(id);
   const env = $('env'), intro = $('intro'), audio = $('audio'), player = $('player'), disc = $('disc'), ico = $('ico');
   const PLAY = '<path d="M4 2 L14 8 L4 14Z"/>', PAUSE = '<path d="M3 2h4v12H3zM9 2h4v12H9z"/>';
@@ -303,10 +309,6 @@ body.merge .band{opacity:0!important}
     setTimeout(() => { intro.classList.add('gone'); document.body.classList.remove('locked'); player.classList.add('show'); tnav.classList.add('show'); }, 2700);
   });
 
-  const img = $('foto');
-  const noPhoto = () => { $('ph').innerHTML = '<div class="empty">Aquí irá nuestra foto favorita</div>'; };
-  img.addEventListener('error', noPhoto);
-  if (img.complete && !img.naturalWidth) noPhoto();
 
   const stars = $('stars');
   stars.innerHTML = Array.from({length: 28}, () =>
@@ -315,10 +317,10 @@ body.merge .band{opacity:0!important}
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  const TITLE = 'Un recuerdo que guardo con cariño';
+  const TITLE = 'Nuestros recuerdos juntas';
   const typed = $('typed'), rec = $('recuerdo'), frame = $('frame'), pnote = $('pnote');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const showRest = () => { frame.classList.add('in'); setTimeout(() => pnote.classList.add('in'), 450); };
+  const showRest = () => { frame.classList.add('in'); setTimeout(() => pnote.classList.add('in'), 1100); };
   const startTyping = () => {
     if (calm) { typed.textContent = TITLE; showRest(); return; }
     typed.classList.add('on');
